@@ -1,6 +1,6 @@
 # dyrt
 
-Source for [dyrt.io](https://dyrt.io), Simon's portfolio. Projects include [RoLens](https://github.com/Simon-commit/rolens), [Crowdfill](https://github.com/Simon-commit/crowdfill) and Aurora.
+Source for [dyrt.io](https://dyrt.io), Simon's portfolio. Projects include [RoLens](https://github.com/Simon-commit/rolens), [Crowdfill](https://github.com/Simon-commit/crowdfill), [Penmark](https://github.com/Simon-commit/penmark) and Aurora.
 
 The site is static HTML and CSS with one small Cloudflare Worker. Every push to `main` is deployed automatically.
 
@@ -11,6 +11,7 @@ The site is static HTML and CSS with one small Cloudflare Worker. Every push to 
 - `public/aurora/index.html`: the Aurora project page, with screenshots in `public/aurora/`.
 - `public/crowdfill/index.html`: the Crowdfill project page, with `demo.js` for its tendency example. The policy pages, screenshots and showcase video beside it are generated from the Crowdfill repository with `npm run site -- <path to this checkout>`, so they are not edited here.
 - `public/`: also holds `styles.css`, `app.js`, the 404 page, the favicon, the social preview image and the self-hosted fonts.
+- `public/penmark/`: the Penmark project page with `demo.js` for its replay example, three guides, the privacy policy and light and dark screenshots. The screenshots come from the Penmark repository's `store/make_assets.py`.
 - `src/worker.js`: serves `public/` and two read-only endpoints for the example trade on the RoLens page.
   - `GET /api/values` returns the current Rolimon's value, RAP and demand for the three showcased items.
   - `GET /api/thumb/:id` returns an item's Roblox thumbnail, for those three items only.

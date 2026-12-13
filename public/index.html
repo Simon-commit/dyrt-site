@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>dyrt · Software by Simon</title>
-<meta name="description" content="dyrt is the portfolio of Simon, an independent developer building focused software, including RoLens, a Roblox trading extension for Chrome, Crowdfill for Google Forms, and the Aurora desktop app.">
+<meta name="description" content="dyrt is the portfolio of Simon, an independent developer building focused software, including RoLens, a Roblox trading extension for Chrome, Crowdfill for Google Forms, Penmark for Google Docs, and the Aurora desktop app.">
 <link rel="canonical" href="https://dyrt.io/">
 <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://dyrt.io/">
 <meta property="og:site_name" content="dyrt">
 <meta property="og:title" content="dyrt · Software by Simon">
-<meta property="og:description" content="dyrt is the portfolio of Simon, an independent developer building focused software, including RoLens, a Roblox trading extension for Chrome, Crowdfill for Google Forms, and the Aurora desktop app.">
+<meta property="og:description" content="dyrt is the portfolio of Simon, an independent developer building focused software, including RoLens, a Roblox trading extension for Chrome, Crowdfill for Google Forms, Penmark for Google Docs, and the Aurora desktop app.">
 <meta property="og:image" content="https://dyrt.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -68,6 +68,14 @@
     <circle cx="43" cy="91" r="7" fill="#5b5bf6"/>
     <rect x="56" y="86.5" width="15" height="9" rx="4.5" fill="#c7cbfb"/>
   </symbol>
+  <symbol id="i-penmark" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="28" fill="#18181b"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="28" y="38.4" width="71.7" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="60.2" width="58.9" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="81.9" width="38.4" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="75.4" y="74.2" width="7" height="25" fill="#c9533b"/>
+  </symbol>
   <symbol id="i-arrow" viewBox="0 0 16 16">
     <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
@@ -108,7 +116,7 @@
     <section id="work" class="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Work</h2>
-        <span class="count">3 projects</span>
+        <span class="count">4 projects</span>
       </div>
 
       <ul class="catalogue">
@@ -205,6 +213,38 @@
             </div>
           </div>
         </li>
+        <li class="project">
+          <a class="project-link" href="/penmark/" aria-label="Penmark, project details"></a>
+          <div class="project-media media-penmark">
+            <svg class="media-icon" aria-hidden="true"><use href="#i-penmark"/></svg>
+            <div class="pm-stage" aria-hidden="true">
+              <picture class="pm-panel">
+                <source srcset="/penmark/shots/replay-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/penmark/shots/replay-light.webp" alt="" width="1600" height="1021" loading="lazy" decoding="async">
+              </picture>
+              <div class="pm-page">
+                <span class="pm-page-title">Essay draft</span>
+                <p class="pm-page-text">Before the printing press, every book was copied by hand. Print made it possible to <span class="pm-paste">“preserve” knowledge rather than slowly lose it.</span></p>
+                <div class="pm-page-bar"><span></span><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <p class="eyebrow">Google Docs extension</p>
+              <span class="badge">Open source</span>
+            </div>
+            <h3>Penmark</h3>
+            <p>A Chrome extension that replays how a Google Doc was written, edit by edit. It marks pasted and reworded text, checks a whole class at once, and lets students prove their work is their own, without the document leaving the browser.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>JavaScript</li><li>Chrome MV3</li><li>Shadow DOM</li>
+            </ul>
+            <div class="project-ctas">
+              <span class="project-cta">View project <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <a class="store-link" href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
       </ul>
     </section>
 
@@ -216,7 +256,7 @@
       <ul class="rules">
         <li>
           <h3>Open by default</h3>
-          <p>Source code is published wherever possible. RoLens and Crowdfill are public under the MIT licence, so anyone can read exactly what they do.</p>
+          <p>Source code is published wherever possible. RoLens, Crowdfill and Penmark are public under the MIT licence, so anyone can read exactly what they do.</p>
         </li>
         <li>
           <h3>Privacy first</h3>
@@ -243,12 +283,13 @@
       <a href="/rolens/">RoLens</a>
       <a href="/aurora/">Aurora</a>
       <a href="/crowdfill/">Crowdfill</a>
+      <a href="/penmark/">Penmark</a>
       <a class="gh-link" href="https://github.com/Simon-commit">
         <svg aria-hidden="true"><use href="#i-github"/></svg>
         <span>Simon-commit</span>
       </a>
     </nav>
-    <p class="foot-legal">© 2026 dyrt. RoLens is not affiliated with Roblox Corporation, Rolimon's or RoUtility. Crowdfill is not affiliated with Google.</p>
+    <p class="foot-legal">© 2026 dyrt. RoLens is not affiliated with Roblox Corporation, Rolimon's or RoUtility. Crowdfill and Penmark are not affiliated with Google.</p>
   </footer>
 </div>
 </body>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dyrt.io/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://dyrt.io/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://dyrt.io/rolens/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://dyrt.io/rolens/privacy/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://dyrt.io/aurora/</loc><lastmod>2026-09-28</lastmod></url>
@@ -13,4 +13,9 @@
   <url><loc>https://dyrt.io/crowdfill/privacy/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://dyrt.io/crowdfill/terms/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://dyrt.io/crowdfill/acceptable-use/</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://dyrt.io/penmark/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dyrt.io/penmark/check-if-student-used-ai/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dyrt.io/penmark/google-docs-version-history/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dyrt.io/penmark/draftback-alternative/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://dyrt.io/penmark/privacy/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

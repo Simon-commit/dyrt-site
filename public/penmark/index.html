@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Penmark: Free Writing Replay for Google Docs · dyrt</title>
+<meta name="description" content="Penmark is a free, open-source Chrome extension that replays how a Google Doc was written, marks pasted and reworded text, and checks a whole class at once.">
+<link rel="canonical" href="https://dyrt.io/penmark/">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dyrt.io/penmark/">
+<meta property="og:site_name" content="dyrt">
+<meta property="og:title" content="Penmark: Free Writing Replay for Google Docs">
+<meta property="og:description" content="Penmark is a free, open-source Chrome extension that replays how a Google Doc was written, marks pasted and reworded text, and checks a whole class at once.">
+<meta property="og:image" content="https://dyrt.io/penmark/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/penmark/demo.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Penmark", "alternateName": "Penmark: Writing Replay for Google Docs", "description": "A free Chrome extension that replays how a Google Doc was written, marks pasted and reworded text, checks a whole class at once and creates a proof of authorship. The edit history is read in the browser and never uploaded.", "url": "https://dyrt.io/penmark/", "applicationCategory": "BrowserApplication", "applicationSubCategory": "Browser extension", "operatingSystem": "Chrome", "softwareVersion": "0.5.0", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://dyrt.io/penmark/og.png", "author": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/"}, "publisher": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/"}, "codeRepository": "https://github.com/Simon-commit/penmark", "downloadUrl": "https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Penmark?", "acceptedAnswer": {"@type": "Answer", "text": "Penmark is a free Chrome extension that replays how a Google Doc was written, edit by edit. It marks text that was pasted in from elsewhere, points out patterns worth a closer look, checks a whole class at once and lets students download a proof of authorship."}}, {"@type": "Question", "name": "Is Penmark an AI detector?", "acceptedAnswer": {"@type": "Answer", "text": "No. Penmark does not guess whether text sounds like AI, which detectors do unreliably. It shows how the text got into the document: what was typed, what was pasted, what was reworded and when. The guide to checking for AI explains why that matters."}}, {"@type": "Question", "name": "Does it upload my documents?", "acceptedAnswer": {"@type": "Answer", "text": "No. Penmark reads the version history from Google Docs inside your browser and sends it nowhere else. There are no Penmark servers, accounts or analytics. The privacy policy has the details."}}, {"@type": "Question", "name": "Which documents does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "Any Google Doc you can edit. Google only shows version history to editors, so Penmark needs the same access. Teachers have edit access to work students submit through Google Classroom."}}, {"@type": "Question", "name": "How is it different from Draftback?", "acceptedAnswer": {"@type": "Answer", "text": "Both replay a Google Doc. Penmark is free with no account, and it also marks pasted and reworded text in the final draft, checks a whole class from Google Classroom and gives students a proof of authorship. The comparison covers the differences."}}, {"@type": "Question", "name": "Can students use it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Students can replay their own documents and download a proof of authorship to send with their work. It always includes every finding, so it cannot hide pasted text."}}, {"@type": "Question", "name": "Where can I install it?", "acceptedAnswer": {"@type": "Answer", "text": "Download the latest version from GitHub, unzip it, and load the folder in Chrome from chrome://extensions with Developer mode on. A Chrome Web Store listing is on the way. The complete source is on GitHub under the MIT licence."}}]}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dyrt" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" fill="currentColor"/>
+    <circle class="mk-fg" cx="13.5" cy="18.5" r="5.6" fill="none" stroke="#f4f5f2" stroke-width="3"/>
+    <path class="mk-fg" d="M19.1 7.5v16.5" stroke="#f4f5f2" stroke-width="3" stroke-linecap="round"/>
+    <circle class="mk-dot" cx="24.6" cy="23.4" r="1.9" fill="#3fd3a6"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+  </symbol>
+  <symbol id="i-penmark" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="28" fill="#18181b"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="28" y="38.4" width="71.7" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="60.2" width="58.9" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="81.9" width="38.4" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="75.4" y="74.2" width="7" height="25" fill="#c9533b"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16">
+    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 16 16">
+    <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="/" aria-label="dyrt, home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+      <span class="brand-word">dyrt<span class="dot">.</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-text" href="/#work" aria-current="page">Work</a>
+      <a class="nav-text" href="/#about">About</a>
+      <a class="nav-gh" href="https://github.com/Simon-commit" aria-label="Simon on GitHub">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Penmark</span>
+    </nav>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="product-head">
+          <svg class="product-icon" aria-hidden="true"><use href="#i-penmark"/></svg>
+          <p class="eyebrow">Google Docs extension · Open source</p>
+        </div>
+        <h1 id="hero-title">Penmark</h1>
+        <p class="lede">A Chrome extension that replays how a Google Doc was written, edit by edit. Pasted and reworded text is marked, a whole class can be checked at once, and students can prove their work is their own. The edit history never leaves your browser.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">
+            Download
+            <svg aria-hidden="true"><use href="#i-download"/></svg>
+          </a>
+          <a class="btn" href="https://github.com/Simon-commit/penmark">
+            <svg class="btn-gh" aria-hidden="true"><use href="#i-github"/></svg>
+            View source
+          </a>
+        </div>
+      </div>
+
+      <figure class="offer pm-demo" data-pm-demo aria-labelledby="pm-caption">
+        <div class="offer-head">
+          <span class="offer-title">Essay draft</span>
+          <span class="status" data-pm-status>Edit 0</span>
+        </div>
+        <p class="pm-doc" data-pm-doc aria-live="off"></p>
+        <div class="pm-track" aria-hidden="true"><span class="pm-progress" data-pm-progress></span><span class="pm-marks" data-pm-marks></span></div>
+        <div class="pm-foot">
+          <dl class="pm-stats">
+            <div><dt>Typed</dt><dd data-pm-typed>0</dd></div>
+            <div><dt>Pasted</dt><dd class="pm-pasted" data-pm-pasted>0</dd></div>
+            <div><dt>Deleted</dt><dd data-pm-deleted>0</dd></div>
+          </dl>
+          <button class="btn pm-replay" type="button" data-pm-replay>Replay</button>
+        </div>
+        <figcaption id="pm-caption" class="offer-note">A short replay in the style of the extension. Typed text appears in bursts, the typo is fixed, and the quotation arrives in one go, so it is underlined as pasted.</figcaption>
+      </figure>
+    </section>
+
+    <section id="showcase" class="showcase" aria-labelledby="showcase-title">
+      <div class="section-head">
+        <h2 id="showcase-title">Showcase</h2>
+      </div>
+      <figure class="screen">
+        <picture>
+          <source srcset="/penmark/shots/replay-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="/penmark/shots/replay-light.webp" alt="Penmark over a Google Doc, replaying an essay about the printing press, with statistics, findings, pastes and writing sessions in the sidebar and an activity timeline below" width="1600" height="1021" decoding="async">
+        </picture>
+        <figcaption>An essay written over two evenings, replayed two thirds of the way through. The demo document is made up.</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="product" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">Features</h2>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <h3>Replay at real pace</h3>
+          <p>Every edit plays back in order, with long pauses shortened so a week of writing takes minutes. Scrub, step with the arrow keys or jump from the activity timeline.</p>
+        </article>
+        <article class="feature">
+          <h3>Pasted text, marked</h3>
+          <p>Text pasted from outside the document is underlined in the final draft, with when it arrived, who pasted it and how much of it is still there. Undo and fast typing are not counted.</p>
+        </article>
+        <article class="feature">
+          <h3>Reworded pastes</h3>
+          <p>Disguised text is usually pasted first and edited afterwards. Penmark follows every pasted character and points out pastes that were partly rewritten.</p>
+        </article>
+        <article class="feature">
+          <h3>Findings, not verdicts</h3>
+          <p>Long texts typed start to finish with no corrections, unusually even rhythm, very fast typing or several editors. Each finding links to its moment in the replay.</p>
+        </article>
+        <article class="feature">
+          <h3>A whole class at once</h3>
+          <p>On a Google Classroom assignment, one button checks every student's document and sorts them, most unusual first. The results export as CSV.</p>
+        </article>
+        <article class="feature">
+          <h3>Proof of authorship</h3>
+          <p>Students can download a one-page summary of how they wrote a document, with every finding and a fingerprint of the final text, and send it with their work.</p>
+        </article>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Version</dt><dd>0.5.0</dd></div>
+        <div><dt>Platform</dt><dd>Chrome, MV3</dd></div>
+        <div><dt>Stack</dt><dd>JavaScript, no dependencies</dd></div>
+        <div><dt>Licence</dt><dd>MIT</dd></div>
+        <div><dt>Tests</dt><dd>26 unit, 33 browser</dd></div>
+      </dl>
+
+      <div class="install">
+        <svg class="install-icon" aria-hidden="true"><use href="#i-penmark"/></svg>
+        <div class="install-copy">
+          <p class="install-title">Penmark for Chrome</p>
+          <p class="install-meta">Free · Version 0.5.0 · Chrome Web Store listing coming soon</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">
+          Download
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="split" aria-labelledby="paste-title">
+      <div class="split-copy">
+        <p class="eyebrow">Pastes</p>
+        <h2 id="paste-title">Copied, then reworded.</h2>
+        <p>In this essay a paragraph was pasted from a website and then partly rewritten. Penmark underlines the words that survived, says that 63% of the paste was kept, and links both findings to the moment it happened.</p>
+      </div>
+      <figure class="screen">
+        <picture>
+          <source srcset="/penmark/shots/pasted-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="/penmark/shots/pasted-light.webp" alt="A climate change essay in Penmark: a pasted paragraph partly rewritten, with the surviving pasted words underlined and two findings in the sidebar" width="1600" height="1021" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="split" aria-labelledby="class-title">
+      <div class="split-copy">
+        <p class="eyebrow">Google Classroom</p>
+        <h2 id="class-title">Every essay in one table.</h2>
+        <p>Open an assignment in Google Classroom and choose Check documents. Each student's Google Doc is read in your browser, one row per student, with active time, sessions, pasted share and findings. You can also paste a list of links from anywhere.</p>
+      </div>
+      <figure class="screen">
+        <picture>
+          <source srcset="/penmark/shots/batch-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="/penmark/shots/batch-light.webp" alt="Six student documents checked at once, with the two that have findings at the top and four with nothing unusual below" width="1600" height="1021" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="split" aria-labelledby="proof-title">
+      <div class="split-copy">
+        <p class="eyebrow">For students</p>
+        <h2 id="proof-title">Wrote it yourself? Show it.</h2>
+        <p>The proof of authorship is a single page with a plain statement of how the document was written, the writing timeline, every finding and a SHA-256 fingerprint of the final text. A teacher can replay the same document to check it.</p>
+      </div>
+      <figure class="screen pm-proof">
+        <picture>
+          <img src="/penmark/shots/proof-light.webp" alt="A proof of authorship for an essay about the printing press, with a summary, statistics and a timeline of two writing sessions" width="900" height="820" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </section>
+
+    <section id="use" class="principles" aria-labelledby="use-title">
+      <div class="section-head">
+        <h2 id="use-title">Responsible use</h2>
+      </div>
+      <ul class="rules">
+        <li>
+          <h3>Evidence, not verdicts</h3>
+          <p>A finding is a reason to look closer and to talk, never proof of cheating on its own. Penmark says so beside every finding and in every report.</p>
+        </li>
+        <li>
+          <h3>Only documents you can edit</h3>
+          <p>Penmark sees exactly what Google Docs' own version history shows you, and nothing more. It cannot read documents you only have view access to.</p>
+        </li>
+        <li>
+          <h3>Stays in your browser</h3>
+          <p>There are no Penmark servers, accounts or analytics. Documents, histories and reports stay on your device. The <a href="/penmark/privacy/">privacy policy</a> sets out the one kind of request it makes.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="guides" class="product" aria-labelledby="guides-title">
+      <div class="section-head">
+        <h2 id="guides-title">Guides</h2>
+      </div>
+      <div class="features guides">
+        <a class="feature" href="/penmark/check-if-student-used-ai/">
+          <h3>Check for AI in Google Docs</h3>
+          <p>Why AI detectors mislead, and what the edit history shows instead.</p>
+        </a>
+        <a class="feature" href="/penmark/google-docs-version-history/">
+          <h3>Google Docs version history</h3>
+          <p>How to see who wrote what and when, and where the built-in view stops.</p>
+        </a>
+        <a class="feature" href="/penmark/draftback-alternative/">
+          <h3>Penmark vs Draftback</h3>
+          <p>An honest comparison of features and pricing, and when each one fits.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <dl class="qa">
+        <div>
+          <dt>What is Penmark?</dt>
+          <dd>Penmark is a free Chrome extension that replays how a Google Doc was written, edit by edit. It marks text that was pasted in from elsewhere, points out patterns worth a closer look, checks a whole class at once and lets students download a proof of authorship.</dd>
+        </div>
+        <div>
+          <dt>Is Penmark an AI detector?</dt>
+          <dd>No. Penmark does not guess whether text sounds like AI, which detectors do unreliably. It shows how the text got into the document: what was typed, what was pasted, what was reworded and when. The <a href="/penmark/check-if-student-used-ai/">guide to checking for AI</a> explains why that matters.</dd>
+        </div>
+        <div>
+          <dt>Does it upload my documents?</dt>
+          <dd>No. Penmark reads the version history from Google Docs inside your browser and sends it nowhere else. There are no Penmark servers, accounts or analytics. The <a href="/penmark/privacy/">privacy policy</a> has the details.</dd>
+        </div>
+        <div>
+          <dt>Which documents does it work on?</dt>
+          <dd>Any Google Doc you can edit. Google only shows version history to editors, so Penmark needs the same access. Teachers have edit access to work students submit through Google Classroom.</dd>
+        </div>
+        <div>
+          <dt>How is it different from Draftback?</dt>
+          <dd>Both replay a Google Doc. Penmark is free with no account, and it also marks pasted and reworded text in the final draft, checks a whole class from Google Classroom and gives students a proof of authorship. The <a href="/penmark/draftback-alternative/">comparison</a> covers the differences.</dd>
+        </div>
+        <div>
+          <dt>Can students use it?</dt>
+          <dd>Yes. Students can replay their own documents and download a proof of authorship to send with their work. It always includes every finding, so it cannot hide pasted text.</dd>
+        </div>
+        <div>
+          <dt>Where can I install it?</dt>
+          <dd><a href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">Download the latest version</a> from GitHub, unzip it, and load the folder in Chrome from <code>chrome://extensions</code> with Developer mode on. A Chrome Web Store listing is on the way. The complete source is on <a href="https://github.com/Simon-commit/penmark">GitHub</a> under the MIT licence.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <a class="brand" href="/" aria-label="dyrt, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+        <span class="brand-word">dyrt<span class="dot">.</span></span>
+      </a>
+      <p>Focused software, made in the open.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/rolens/">RoLens</a>
+      <a href="/aurora/">Aurora</a>
+      <a href="/crowdfill/">Crowdfill</a>
+      <a href="/penmark/">Penmark</a>
+      <a href="/penmark/privacy/">Penmark privacy</a>
+      <a class="gh-link" href="https://github.com/Simon-commit">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>Simon-commit</span>
+      </a>
+    </nav>
+    <p class="foot-legal">© 2026 dyrt. Penmark is not affiliated with or endorsed by Google. Google Docs and Google Classroom are trademarks of Google LLC.</p>
+  </footer>
+</div>
+</body>
+</html>
