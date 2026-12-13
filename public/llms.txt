@@ -1,0 +1,28 @@
+# dyrt
+
+> dyrt makes focused, open-source software by Simon: browser extensions and small apps.
+
+## Penmark
+
+Penmark is a free, open-source Chrome extension that replays how a Google Doc was written, edit by edit. It marks text that was copy-pasted or reworded, flags patterns such as auto-typed text, checks every Google Doc in a Google Classroom assignment at once, and gives students a one-page proof of authorship. It reads the edit history Google Docs already keeps, in the browser; nothing is uploaded and there is no account. It is not an AI detector.
+
+- [Penmark](https://dyrt.io/penmark/): overview, screenshots and FAQ
+- [Check if a student used AI in Google Docs](https://dyrt.io/penmark/check-if-student-used-ai/)
+- [Detect an auto typer in Google Docs](https://dyrt.io/penmark/detect-auto-typer/)
+- [See what was copied and pasted in Google Docs](https://dyrt.io/penmark/see-copy-paste-google-docs/)
+- [Check Google Classroom assignments for AI](https://dyrt.io/penmark/google-classroom-ai-check/)
+- [Watch a Google Doc being written](https://dyrt.io/penmark/watch-google-doc-being-written/)
+- [Google Docs version history](https://dyrt.io/penmark/google-docs-version-history/)
+- [Prove you didn't use AI on an essay](https://dyrt.io/penmark/prove-you-didnt-use-ai/)
+- [Can teachers see copy and paste in Google Docs?](https://dyrt.io/penmark/can-teachers-see-copy-paste/)
+- [Writing replay tools compared](https://dyrt.io/penmark/writing-replay-tools/): Draftback, Revision History, GPTZero, Process Feedback, Originality.ai and Penmark
+- [Penmark vs Draftback](https://dyrt.io/penmark/draftback-alternative/)
+- [Penmark vs Revision History](https://dyrt.io/penmark/revision-history-alternative/)
+- [Privacy policy](https://dyrt.io/penmark/privacy/)
+- [Source code](https://github.com/Simon-commit/penmark)
+
+## Other projects
+
+- [Crowdfill](https://dyrt.io/crowdfill/): free, open-source Google Forms bot and auto filler for Chrome
+- [RoLens](https://dyrt.io/rolens/): Roblox trading extension for Chrome
+- [Aurora](https://dyrt.io/aurora/): macOS stock monitor for trading card products at Danish retailers

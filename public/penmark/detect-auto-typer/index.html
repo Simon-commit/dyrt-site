@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Tell if a Student Used an Auto Typer in Google Docs · dyrt</title>
+<meta name="description" content="Auto typers type a pasted essay into Google Docs slowly, so the version history looks hand-written. Here is what they still leave behind, and how to spot it.">
+<link rel="canonical" href="https://dyrt.io/penmark/detect-auto-typer/">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dyrt.io/penmark/detect-auto-typer/">
+<meta property="og:site_name" content="dyrt">
+<meta property="og:title" content="How to Tell if a Student Used an Auto Typer in Google Docs">
+<meta property="og:description" content="Auto typers type a pasted essay into Google Docs slowly, so the version history looks hand-written. Here is what they still leave behind, and how to spot it.">
+<meta property="og:image" content="https://dyrt.io/penmark/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to tell if a student used an auto typer in Google Docs", "description": "Auto typers type a pasted essay into Google Docs slowly, so the version history looks hand-written. Here is what they still leave behind, and how to spot it.", "url": "https://dyrt.io/penmark/detect-auto-typer/", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "image": "https://dyrt.io/penmark/og.png", "author": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/"}, "publisher": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/", "logo": {"@type": "ImageObject", "url": "https://dyrt.io/icon-512.png"}}, "about": {"@type": "SoftwareApplication", "name": "Penmark", "url": "https://dyrt.io/penmark/", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "dyrt", "item": "https://dyrt.io/"}, {"@type": "ListItem", "position": 2, "name": "Penmark", "item": "https://dyrt.io/penmark/"}, {"@type": "ListItem", "position": 3, "name": "Detect an auto typer", "item": "https://dyrt.io/penmark/detect-auto-typer/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can teachers detect an auto typer in Google Docs?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Auto typers avoid the single large paste, but the history still shows text written strictly in order, very little deletion and an unusually even rhythm. Penmark flags these patterns automatically."}}, {"@type": "Question", "name": "Do auto typers fool AI detectors?", "acceptedAnswer": {"@type": "Answer", "text": "An auto typer only changes how the text gets into the document, not the text itself. If it was AI-written, an AI detector reads it the same way. What it hides is the paste in the version history."}}, {"@type": "Question", "name": "Is an even typing rhythm proof of cheating?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a reason to look closer. Treat every finding as a question for the student, not a verdict."}}]}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dyrt" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" fill="currentColor"/>
+    <circle class="mk-fg" cx="13.5" cy="18.5" r="5.6" fill="none" stroke="#f4f5f2" stroke-width="3"/>
+    <path class="mk-fg" d="M19.1 7.5v16.5" stroke="#f4f5f2" stroke-width="3" stroke-linecap="round"/>
+    <circle class="mk-dot" cx="24.6" cy="23.4" r="1.9" fill="#3fd3a6"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+  </symbol>
+  <symbol id="i-penmark" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="28" fill="#18181b"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="28" y="38.4" width="71.7" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="60.2" width="58.9" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="81.9" width="38.4" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="75.4" y="74.2" width="7" height="25" fill="#c9533b"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16">
+    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 16 16">
+    <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="/" aria-label="dyrt, home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+      <span class="brand-word">dyrt<span class="dot">.</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-text" href="/#work" aria-current="page">Work</a>
+      <a class="nav-text" href="/#about">About</a>
+      <a class="nav-gh" href="https://github.com/Simon-commit" aria-label="Simon on GitHub">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/#work">Work</a><span aria-hidden="true">/</span><a href="/penmark/">Penmark</a><span aria-hidden="true">/</span><span aria-current="page">Detect an auto typer</span>
+    </nav>
+
+    <article class="legal guide" aria-labelledby="guide-title">
+      <header class="legal-head">
+        <p class="eyebrow">Penmark &middot; Guide</p>
+        <h1 id="guide-title">How to tell if a student used an auto typer in Google Docs</h1>
+        <p class="legal-meta">Auto typers type a pasted essay into Google Docs slowly, so the version history looks hand-written. Here is what they still leave behind, and how to spot it. Updated 13 December 2026.</p>
+      </header>
+      <div class="legal-body">
+        <p>Teachers learned to open the version history and look for an essay that appeared in a single paste. Students learned too. An <strong>auto typer</strong> is a browser extension or app that takes a finished text, often from an AI chatbot, and types it into Google Docs one character at a time, sometimes over several hours, with pauses and the odd typo. The history then shows typing instead of a paste.</p>
+        <p>Auto typers are easy to find and many are free. In August 2026 <a href="https://www.chronicle.com/article/the-next-wave-of-ai-cheating-technology">The Chronicle of Higher Education</a> described one typing a whole paper into Google Docs over three and a half hours.</p>
+        <h2>What an auto typer cannot fake easily</h2>
+        <p>An auto typer copies the surface of typing: speed, pauses, a typo now and then. It has a finished text to copy, so it cannot reproduce how people actually write. Look for these patterns:</p>
+        <ul>
+        <li><strong>The text is written start to finish.</strong> People jump back to fix an earlier paragraph, move sentences around and rewrite the introduction last. A typer goes from the first word to the last, and every edit happens at the end of the text.</li>
+        <li><strong>Almost nothing is deleted.</strong> Real drafts lose a noticeable share of their text along the way. A typed copy loses only the typos it was told to make.</li>
+        <li><strong>The rhythm is too even.</strong> People type in bursts: fast through a familiar phrase, slow while thinking. Many typers spread characters out at a steady rate with random noise, which looks smoother than any person.</li>
+        <li><strong>The pauses are in the wrong places.</strong> People stop to think before a new idea, not in the middle of a word. A typer's pauses follow a timer, not the content.</li>
+        <li><strong>The writing time does not fit the text.</strong> A long, polished essay written in one sitting, at an even pace, with no revision, is unusual for anyone.</li>
+        </ul>
+        <h2>How Penmark points them out</h2>
+        <p>Penmark reads the full edit history and checks for these patterns automatically. Two findings are aimed at auto typers:</p>
+        <ul>
+        <li><strong>Typed start to finish with almost no corrections:</strong> a long text written in order with almost no deletions or edits earlier in the text.</li>
+        <li><strong>Unusually even typing rhythm:</strong> the gaps between keystrokes vary much less than they do for people.</li>
+        </ul>
+        <p>Penmark also flags typing that is faster than people manage, and long texts written in a very short time. Each finding links to the moment in the replay, so you can watch the stretch in question.</p>
+        <figure class="guide-shot pm-guide-shot">
+          <picture>
+            <source srcset="/penmark/shots/batch-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/penmark/shots/batch-light.webp" alt="Penmark checking six student documents, with one flagged as typed start to finish with an unusually even rhythm" width="1600" height="1021" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>In a class check, an auto-typed essay stands out: no revision and an even rhythm, while the others look like ordinary drafting.</figcaption>
+        </figure>
+
+        <h2>Then talk to the student</h2>
+        <p>None of these patterns is proof. Some people do write a clean first draft in one go, and some type from notes written on paper. Use the replay as a starting point for a conversation: ask the student to talk you through how they wrote it, what they changed and where the ideas came from. Someone who wrote the essay can usually answer easily.</p>
+        <h2>Make auto typers less useful</h2>
+        <ul>
+        <li>Ask for the outline and notes in the same Google Doc, before the essay.</li>
+        <li>Give feedback on a draft and look for the changes in the final version.</li>
+        <li>Write part of the assignment in class.</li>
+        </ul>
+        <h2>Questions</h2>
+        <h3>Can teachers detect an auto typer in Google Docs?</h3>
+        <p>Often, yes. Auto typers avoid the single large paste, but the history still shows text written strictly in order, very little deletion and an unusually even rhythm. Penmark flags these patterns automatically.</p>
+        <h3>Do auto typers fool AI detectors?</h3>
+        <p>An auto typer only changes how the text gets into the document, not the text itself. If it was AI-written, an AI detector reads it the same way. What it hides is the paste in the version history.</p>
+        <h3>Is an even typing rhythm proof of cheating?</h3>
+        <p>No. It is a reason to look closer. Treat every finding as a question for the student, not a verdict.</p>
+      </div>
+      <div class="install">
+        <svg class="install-icon" aria-hidden="true"><use href="#i-penmark"/></svg>
+        <div class="install-copy">
+          <p class="install-title">Penmark for Chrome</p>
+          <p class="install-meta">Free &middot; Open source &middot; Version 1.0.0</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">
+          Download
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </div>
+      <nav class="legal-nav" aria-label="More Penmark guides"><a href="/penmark/">About Penmark</a><a href="/penmark/check-if-student-used-ai/">Check for AI in Google Docs</a><a href="/penmark/google-docs-version-history/">Google Docs version history</a><a href="/penmark/draftback-alternative/">Penmark vs Draftback</a><a href="/penmark/see-copy-paste-google-docs/">See copy and paste in Google Docs</a><a href="/penmark/google-classroom-ai-check/">Check Google Classroom for AI</a><a href="/penmark/watch-google-doc-being-written/">Watch a Google Doc being written</a><a href="/penmark/prove-you-didnt-use-ai/">Prove you didn't use AI</a><a href="/penmark/revision-history-alternative/">Penmark vs Revision History</a><a href="/penmark/writing-replay-tools/">Writing replay tools compared</a><a href="/penmark/can-teachers-see-copy-paste/">Can teachers see copy and paste?</a></nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <a class="brand" href="/" aria-label="dyrt, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+        <span class="brand-word">dyrt<span class="dot">.</span></span>
+      </a>
+      <p>Focused software, made in the open.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/rolens/">RoLens</a>
+      <a href="/aurora/">Aurora</a>
+      <a href="/crowdfill/">Crowdfill</a>
+      <a href="/penmark/">Penmark</a>
+      <a href="/penmark/privacy/">Penmark privacy</a>
+      <a class="gh-link" href="https://github.com/Simon-commit">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>Simon-commit</span>
+      </a>
+    </nav>
+    <p class="foot-legal">© 2026 dyrt. Penmark is not affiliated with or endorsed by Google. Google Docs and Google Classroom are trademarks of Google LLC.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to See What Was Copied and Pasted in Google Docs · dyrt</title>
+<meta name="description" content="Find which parts of a Google Doc were pasted in rather than typed, with version history or with a free extension that marks every paste.">
+<link rel="canonical" href="https://dyrt.io/penmark/see-copy-paste-google-docs/">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dyrt.io/penmark/see-copy-paste-google-docs/">
+<meta property="og:site_name" content="dyrt">
+<meta property="og:title" content="How to See What Was Copied and Pasted in Google Docs">
+<meta property="og:description" content="Find which parts of a Google Doc were pasted in rather than typed, with version history or with a free extension that marks every paste.">
+<meta property="og:image" content="https://dyrt.io/penmark/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to see what was copied and pasted in Google Docs", "description": "Find which parts of a Google Doc were pasted in rather than typed, with version history or with a free extension that marks every paste.", "url": "https://dyrt.io/penmark/see-copy-paste-google-docs/", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "image": "https://dyrt.io/penmark/og.png", "author": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/"}, "publisher": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/", "logo": {"@type": "ImageObject", "url": "https://dyrt.io/icon-512.png"}}, "about": {"@type": "SoftwareApplication", "name": "Penmark", "url": "https://dyrt.io/penmark/", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "dyrt", "item": "https://dyrt.io/"}, {"@type": "ListItem", "position": 2, "name": "Penmark", "item": "https://dyrt.io/penmark/"}, {"@type": "ListItem", "position": 3, "name": "See copy and paste", "item": "https://dyrt.io/penmark/see-copy-paste-google-docs/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Google Docs show copy and paste?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Version history shows the document before and after each change, so a large paste is often visible as a big jump. An extension such as Penmark marks every paste exactly."}}, {"@type": "Question", "name": "Can you see where pasted text came from?", "acceptedAnswer": {"@type": "Answer", "text": "No. The history shows that text arrived in a single paste, not which website or app it came from."}}, {"@type": "Question", "name": "Is there a free Google Docs copy and paste checker?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Penmark is free with no account and no document limit, and it runs entirely in your browser."}}]}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dyrt" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" fill="currentColor"/>
+    <circle class="mk-fg" cx="13.5" cy="18.5" r="5.6" fill="none" stroke="#f4f5f2" stroke-width="3"/>
+    <path class="mk-fg" d="M19.1 7.5v16.5" stroke="#f4f5f2" stroke-width="3" stroke-linecap="round"/>
+    <circle class="mk-dot" cx="24.6" cy="23.4" r="1.9" fill="#3fd3a6"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+  </symbol>
+  <symbol id="i-penmark" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="28" fill="#18181b"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="28" y="38.4" width="71.7" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="60.2" width="58.9" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="81.9" width="38.4" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="75.4" y="74.2" width="7" height="25" fill="#c9533b"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16">
+    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 16 16">
+    <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="/" aria-label="dyrt, home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+      <span class="brand-word">dyrt<span class="dot">.</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-text" href="/#work" aria-current="page">Work</a>
+      <a class="nav-text" href="/#about">About</a>
+      <a class="nav-gh" href="https://github.com/Simon-commit" aria-label="Simon on GitHub">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/#work">Work</a><span aria-hidden="true">/</span><a href="/penmark/">Penmark</a><span aria-hidden="true">/</span><span aria-current="page">See copy and paste</span>
+    </nav>
+
+    <article class="legal guide" aria-labelledby="guide-title">
+      <header class="legal-head">
+        <p class="eyebrow">Penmark &middot; Guide</p>
+        <h1 id="guide-title">How to see what was copied and pasted in Google Docs</h1>
+        <p class="legal-meta">Find which parts of a Google Doc were pasted in rather than typed, with version history or with a free extension that marks every paste. Updated 13 December 2026.</p>
+      </header>
+      <div class="legal-body">
+        <p>Google Docs does not label pasted text, but its history records every change, including text that arrived all at once. Here are two ways to find it, from quick to thorough.</p>
+        <h2>With version history</h2>
+        <ol>
+        <li>Open the document and choose File, Version history, See version history.</li>
+        <li>Click <strong>Expand detailed versions</strong> (the arrow next to a version) to see the smaller steps.</li>
+        <li>Click through the versions and look for a large block of new text appearing between two versions only seconds apart.</li>
+        </ol>
+        <p>This works, but versions group many changes together, so a fast burst of typing and a paste can look alike, and a long document takes many clicks.</p>
+        <h2>With Penmark</h2>
+        <p>Penmark reads the same history change by change and marks every paste directly in the final text:</p>
+        <ul>
+        <li>Pasted text is underlined in red in the document, with how much of it is still there.</li>
+        <li>A list of pastes shows when each one happened, how long it was and who made it.</li>
+        <li>Pastes that were reworded afterwards are pointed out, since that is a common way to hide copied or AI-written text.</li>
+        <li>Undo, moving your own text within the document and fast typing are not counted as pastes.</li>
+        </ul>
+        <figure class="guide-shot pm-guide-shot">
+          <picture>
+            <source srcset="/penmark/shots/pasted-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/penmark/shots/pasted-light.webp" alt="Penmark showing pasted text underlined in an essay, with 40% of the final text pasted and one paste reworded afterwards" width="1600" height="1021" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Penmark underlines pasted text and lists each paste with how much of it survived.</figcaption>
+        </figure>
+
+        <ol>
+        <li><a href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">Install Penmark</a> in Chrome.</li>
+        <li>Open a Google Doc you can edit and choose <strong>Replay writing</strong>.</li>
+        <li>Pasted text is marked at once. Click a paste to jump to that moment in the replay.</li>
+        </ol>
+        <h2>Reading the result fairly</h2>
+        <p>Pasting is often fine: quotations, a student's own notes, a reference list. Look at what was pasted and how it fits, and ask before drawing conclusions.</p>
+        <h2>Questions</h2>
+        <h3>Does Google Docs show copy and paste?</h3>
+        <p>Not directly. Version history shows the document before and after each change, so a large paste is often visible as a big jump. An extension such as Penmark marks every paste exactly.</p>
+        <h3>Can you see where pasted text came from?</h3>
+        <p>No. The history shows that text arrived in a single paste, not which website or app it came from.</p>
+        <h3>Is there a free Google Docs copy and paste checker?</h3>
+        <p>Yes. Penmark is free with no account and no document limit, and it runs entirely in your browser.</p>
+      </div>
+      <div class="install">
+        <svg class="install-icon" aria-hidden="true"><use href="#i-penmark"/></svg>
+        <div class="install-copy">
+          <p class="install-title">Penmark for Chrome</p>
+          <p class="install-meta">Free &middot; Open source &middot; Version 1.0.0</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">
+          Download
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </div>
+      <nav class="legal-nav" aria-label="More Penmark guides"><a href="/penmark/">About Penmark</a><a href="/penmark/check-if-student-used-ai/">Check for AI in Google Docs</a><a href="/penmark/google-docs-version-history/">Google Docs version history</a><a href="/penmark/draftback-alternative/">Penmark vs Draftback</a><a href="/penmark/detect-auto-typer/">Detect an auto typer</a><a href="/penmark/google-classroom-ai-check/">Check Google Classroom for AI</a><a href="/penmark/watch-google-doc-being-written/">Watch a Google Doc being written</a><a href="/penmark/prove-you-didnt-use-ai/">Prove you didn't use AI</a><a href="/penmark/revision-history-alternative/">Penmark vs Revision History</a><a href="/penmark/writing-replay-tools/">Writing replay tools compared</a><a href="/penmark/can-teachers-see-copy-paste/">Can teachers see copy and paste?</a></nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <a class="brand" href="/" aria-label="dyrt, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+        <span class="brand-word">dyrt<span class="dot">.</span></span>
+      </a>
+      <p>Focused software, made in the open.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/rolens/">RoLens</a>
+      <a href="/aurora/">Aurora</a>
+      <a href="/crowdfill/">Crowdfill</a>
+      <a href="/penmark/">Penmark</a>
+      <a href="/penmark/privacy/">Penmark privacy</a>
+      <a class="gh-link" href="https://github.com/Simon-commit">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>Simon-commit</span>
+      </a>
+    </nav>
+    <p class="foot-legal">© 2026 dyrt. Penmark is not affiliated with or endorsed by Google. Google Docs and Google Classroom are trademarks of Google LLC.</p>
+  </footer>
+</div>
+</body>
+</html>
