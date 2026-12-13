@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Writing Replay Tools for Google Docs Compared (2026) · dyrt</title>
+<meta name="description" content="Draftback, Revision History, GPTZero, Process Feedback, Originality.ai and Penmark: what each one does, what it costs and who it suits.">
+<link rel="canonical" href="https://dyrt.io/penmark/writing-replay-tools/">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dyrt.io/penmark/writing-replay-tools/">
+<meta property="og:site_name" content="dyrt">
+<meta property="og:title" content="Writing Replay Tools for Google Docs Compared (2026)">
+<meta property="og:description" content="Draftback, Revision History, GPTZero, Process Feedback, Originality.ai and Penmark: what each one does, what it costs and who it suits.">
+<meta property="og:image" content="https://dyrt.io/penmark/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Writing replay tools for Google Docs, compared", "description": "Draftback, Revision History, GPTZero, Process Feedback, Originality.ai and Penmark: what each one does, what it costs and who it suits.", "url": "https://dyrt.io/penmark/writing-replay-tools/", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "image": "https://dyrt.io/penmark/og.png", "author": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/"}, "publisher": {"@type": "Organization", "name": "dyrt", "url": "https://dyrt.io/", "logo": {"@type": "ImageObject", "url": "https://dyrt.io/icon-512.png"}}, "about": {"@type": "SoftwareApplication", "name": "Penmark", "url": "https://dyrt.io/penmark/", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "dyrt", "item": "https://dyrt.io/"}, {"@type": "ListItem", "position": 2, "name": "Penmark", "item": "https://dyrt.io/penmark/"}, {"@type": "ListItem", "position": 3, "name": "Writing replay tools", "item": "https://dyrt.io/penmark/writing-replay-tools/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a writing replay?", "acceptedAnswer": {"@type": "Answer", "text": "A writing replay plays back a Google Doc edit by edit, from the first keystroke to the final draft, like a video. It is built from the version history Google Docs already keeps, so it works on documents written before the tool was installed."}}, {"@type": "Question", "name": "Which writing replay tool is free?", "acceptedAnswer": {"@type": "Answer", "text": "Penmark is free with no limits and no account. Process Feedback is free for individuals. Revision History, GPTZero and Originality.ai have free plans with limits or paid features, and Draftback needs a subscription after its trial."}}, {"@type": "Question", "name": "Do these tools upload student work?", "acceptedAnswer": {"@type": "Answer", "text": "It differs. Penmark has no servers and processes everything in your browser. Check each tool's privacy policy, especially tools that need an account or that score text for AI."}}]}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dyrt" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" fill="currentColor"/>
+    <circle class="mk-fg" cx="13.5" cy="18.5" r="5.6" fill="none" stroke="#f4f5f2" stroke-width="3"/>
+    <path class="mk-fg" d="M19.1 7.5v16.5" stroke="#f4f5f2" stroke-width="3" stroke-linecap="round"/>
+    <circle class="mk-dot" cx="24.6" cy="23.4" r="1.9" fill="#3fd3a6"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+  </symbol>
+  <symbol id="i-penmark" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="28" fill="#18181b"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="28" y="38.4" width="71.7" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="60.2" width="58.9" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="28" y="81.9" width="38.4" height="9.6" rx="4.8" fill="#ffffff"/>
+    <rect x="75.4" y="74.2" width="7" height="25" fill="#c9533b"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16">
+    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 16 16">
+    <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="/" aria-label="dyrt, home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+      <span class="brand-word">dyrt<span class="dot">.</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-text" href="/#work" aria-current="page">Work</a>
+      <a class="nav-text" href="/#about">About</a>
+      <a class="nav-gh" href="https://github.com/Simon-commit" aria-label="Simon on GitHub">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/#work">Work</a><span aria-hidden="true">/</span><a href="/penmark/">Penmark</a><span aria-hidden="true">/</span><span aria-current="page">Writing replay tools</span>
+    </nav>
+
+    <article class="legal guide" aria-labelledby="guide-title">
+      <header class="legal-head">
+        <p class="eyebrow">Penmark &middot; Guide</p>
+        <h1 id="guide-title">Writing replay tools for Google Docs, compared</h1>
+        <p class="legal-meta">Draftback, Revision History, GPTZero, Process Feedback, Originality.ai and Penmark: what each one does, what it costs and who it suits. Updated 13 December 2026.</p>
+      </header>
+      <div class="legal-body">
+        <p>Every tool on this page reads the same thing: the edit history that Google Docs keeps for each document. What differs is what they do with it, whether you need an account, what it costs and whether they add an AI score on top. We make Penmark, so read this with that in mind. Every fact about another tool comes from its own Chrome Web Store, Firefox or help page on 13 December 2026, and "Not listed" means we could not find it there.</p>
+        <h2>At a glance</h2>
+        <div class="table-scroll"><table>
+        <thead><tr><th>Tool</th><th>Price</th><th>Account</th><th>Focus</th></tr></thead>
+        <tbody>
+        <tr><td>Penmark</td><td>Free, no limits</td><td>None</td><td>Replay, pasted and reworded text, class check, student proof. Open source.</td></tr>
+        <tr><td>Draftback</td><td>30-day trial, then a subscription</td><td>Sign in with Google</td><td>Replay and writing insights</td></tr>
+        <tr><td>Revision History</td><td>Free plan with a monthly document limit; paid Plus plan</td><td>Sign in with Google</td><td>Replay, copy-paste detection, PDF reports, Google Slides in beta</td></tr>
+        <tr><td>GPTZero</td><td>Free plan with a monthly word limit; paid plans</td><td>Not listed for the free plan</td><td>AI detection score, with writing replay added</td></tr>
+        <tr><td>Process Feedback</td><td>Free for individuals</td><td>Not needed for the report</td><td>Writing process report, teacher dashboard, research-backed. Also on Firefox.</td></tr>
+        <tr><td>Originality.ai</td><td>Free extension; premium features paid</td><td>Log in</td><td>AI and plagiarism scores, with a writer replay</td></tr>
+        </tbody></table></div>
+        <h2>Two kinds of tool</h2>
+        <p><strong>Process tools</strong> show how a text was written: what was typed, what was pasted, when and in how many sittings. Draftback, Revision History, Process Feedback and Penmark are in this group. <strong>Detectors with a replay</strong> start from an AI score and add a replay as supporting evidence. GPTZero and Originality.ai are in this group.</p>
+        <p>The difference matters because AI scores are not reliable enough to accuse anyone, and they misjudge non-native writers more often. A replay is evidence you can sit down and look at together with the student. The <a href="/penmark/check-if-student-used-ai/">guide to checking for AI</a> goes into this.</p>
+        <h2>The tools one by one</h2>
+        <h3>Draftback</h3>
+        <p>The original replay extension and still the best known. It became a paid subscription after a free trial, and it uses Google Analytics according to its listing. Good if your school already pays for it. <a href="/penmark/draftback-alternative/">Penmark vs Draftback</a> compares them in detail.</p>
+        <h3>Revision History</h3>
+        <p>A polished process tool with copy-paste detection and PDF reports, and the only one here that also covers Google Slides, in beta. The free plan has a monthly document limit, and heavier use needs the paid Plus plan.</p>
+        <h3>GPTZero</h3>
+        <p>Best known as an AI detector. Its extension adds a writing replay and other checks inside Google Docs. Choose it if you want an AI score first and a replay second.</p>
+        <h3>Process Feedback</h3>
+        <p>The strongest free process tool besides Penmark, built from published research, with very good reviews and a teacher dashboard for large classes. If you want a hosted dashboard, it is an excellent choice.</p>
+        <h3>Originality.ai</h3>
+        <p>An AI and plagiarism checker aimed at publishers, editors and schools, with a "watch a writer write" replay. You log in, and the premium features are paid.</p>
+        <h3>Penmark</h3>
+        <p>Free with no account, no document limit and no servers of its own: the history never leaves your browser, and the code is public. It underlines pasted text in the final draft, spots pastes that were reworded afterwards, checks a whole Google Classroom assignment at once and gives students a proof of authorship. It does not give an AI score, and it does not cover Google Slides.</p>
+        <figure class="guide-shot pm-guide-shot">
+          <picture>
+            <source srcset="/penmark/shots/pasted-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="/penmark/shots/pasted-light.webp" alt="Penmark showing a document where 40% of the final text was pasted and one paste was reworded afterwards" width="1600" height="1021" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Penmark marks pasted text in the final draft and points out pastes that were reworded afterwards.</figcaption>
+        </figure>
+
+        <h2>Which one to choose</h2>
+        <ul>
+        <li><strong>You want it free, private and without an account:</strong> Penmark or Process Feedback.</li>
+        <li><strong>You need Google Slides:</strong> Revision History.</li>
+        <li><strong>You want an AI score as well:</strong> GPTZero or Originality.ai, ideally checked against a replay.</li>
+        <li><strong>Your school already pays for one:</strong> keep it. They all read the same history, so you can add a second tool for a second opinion at any time.</li>
+        </ul>
+        <h2>Questions</h2>
+        <h3>What is a writing replay?</h3>
+        <p>A writing replay plays back a Google Doc edit by edit, from the first keystroke to the final draft, like a video. It is built from the version history Google Docs already keeps, so it works on documents written before the tool was installed.</p>
+        <h3>Which writing replay tool is free?</h3>
+        <p>Penmark is free with no limits and no account. Process Feedback is free for individuals. Revision History, GPTZero and Originality.ai have free plans with limits or paid features, and Draftback needs a subscription after its trial.</p>
+        <h3>Do these tools upload student work?</h3>
+        <p>It differs. Penmark has no servers and processes everything in your browser. Check each tool's privacy policy, especially tools that need an account or that score text for AI.</p>
+      </div>
+      <div class="install">
+        <svg class="install-icon" aria-hidden="true"><use href="#i-penmark"/></svg>
+        <div class="install-copy">
+          <p class="install-title">Penmark for Chrome</p>
+          <p class="install-meta">Free &middot; Open source &middot; Version 1.0.0</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip">
+          Download
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </div>
+      <nav class="legal-nav" aria-label="More Penmark guides"><a href="/penmark/">About Penmark</a><a href="/penmark/check-if-student-used-ai/">Check for AI in Google Docs</a><a href="/penmark/google-docs-version-history/">Google Docs version history</a><a href="/penmark/draftback-alternative/">Penmark vs Draftback</a><a href="/penmark/can-teachers-see-copy-paste/">Can teachers see copy and paste?</a></nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <a class="brand" href="/" aria-label="dyrt, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-dyrt"/></svg>
+        <span class="brand-word">dyrt<span class="dot">.</span></span>
+      </a>
+      <p>Focused software, made in the open.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/rolens/">RoLens</a>
+      <a href="/aurora/">Aurora</a>
+      <a href="/crowdfill/">Crowdfill</a>
+      <a href="/penmark/">Penmark</a>
+      <a href="/penmark/privacy/">Penmark privacy</a>
+      <a class="gh-link" href="https://github.com/Simon-commit">
+        <svg aria-hidden="true"><use href="#i-github"/></svg>
+        <span>Simon-commit</span>
+      </a>
+    </nav>
+    <p class="foot-legal">© 2026 dyrt. Penmark is not affiliated with or endorsed by Google. Google Docs and Google Classroom are trademarks of Google LLC.</p>
+  </footer>
+</div>
+</body>
+</html>
